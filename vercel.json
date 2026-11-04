@@ -26,9 +26,5 @@
       "permanent": false
     }
   ],
-  "rewrites": [
-    { "source": "/AE", "destination": "https://manual-article-extraction.vercel.app/AE" },
-    { "source": "/AE/:path*", "destination": "https://manual-article-extraction.vercel.app/AE/:path*" },
-    { "source": "/((?!split|savenoms|youtube|ig|github|AE).*)", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/((?!split|savenoms|youtube|ig|github).*)", "destination": "/index.html" }]
 }
