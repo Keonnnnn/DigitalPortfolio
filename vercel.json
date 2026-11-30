@@ -26,5 +26,8 @@
       "permanent": false
     }
   ],
-  "rewrites": [{ "source": "/((?!split|savenoms|youtube|ig|github).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/docs", "destination": "/api/docs" },
+    { "source": "/((?!split|savenoms|youtube|ig|github|docs|api/).*)", "destination": "/index.html" }
+  ]
 }
