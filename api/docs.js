@@ -2,6 +2,7 @@
 // The repo is public, so nothing secret lives here. Set these in Vercel env vars:
 //   DOCS_PASSWORD  the password
 //   DOCS           one document per line:  Title | https://link | optional note
+//   DOCS_EXTRA     optional, same format; appended after DOCS (lets you add cards without rewriting DOCS)
 const crypto = require("crypto");
 
 const COOKIE = "docs_session";
@@ -167,5 +168,5 @@ module.exports = async (req, res) => {
     return res.end(loginPage(false));
   }
 
-  res.end(docsPage(parseDocs(process.env.DOCS)));
+  res.end(docsPage(parseDocs([process.env.DOCS, process.env.DOCS_EXTRA].filter(Boolean).join("\n"))));
 };
