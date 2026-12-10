@@ -3,6 +3,7 @@
 //   DOCS_PASSWORD  the password
 //   DOCS           one document per line:  Title | https://link | optional note
 //   DOCS_EXTRA     optional, same format; appended after DOCS (lets you add cards without rewriting DOCS)
+//   DOCS_EXTRA_2, DOCS_EXTRA_3, ...  optional, same format; appended in number order
 const crypto = require("crypto");
 
 const COOKIE = "docs_session";
@@ -168,5 +169,8 @@ module.exports = async (req, res) => {
     return res.end(loginPage(false));
   }
 
-  res.end(docsPage(parseDocs([process.env.DOCS, process.env.DOCS_EXTRA].filter(Boolean).join("\n"))));
+  const extraKeys = Object.keys(process.env)
+    .filter((k) => /^DOCS_EXTRA(_\d+)?$/.test(k))
+    .sort((a, b) => (Number(a.split("_")[2]) || 1) - (Number(b.split("_")[2]) || 1));
+  res.end(docsPage(parseDocs([process.env.DOCS, ...extraKeys.map((k) => process.env[k])].filter(Boolean).join("\n"))));
 };
